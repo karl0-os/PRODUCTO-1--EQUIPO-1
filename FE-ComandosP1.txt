@@ -1,0 +1,209 @@
+
+SWM1
+
+enable
+conf t
+hostname SWM1
+vtp domain ITLA
+vtp mode server
+vtp password cisco
+ip routing
+vlan 10
+name DOCENTES
+vlan 20
+name ESTUDIANTES
+vlan 30
+name GESTION
+vlan 40
+name VOZ
+vlan 50
+name FINANZAS
+vlan 60
+name ACADEMICOS
+vlan 70
+name DATACENTER
+vlan 99
+name BLACKHOLE
+interface e0/0
+switchport mode trunk
+interface e0/1
+no switchport
+ip address 10.0.0.1 255.255.255.252
+no shut
+interface e0/2
+switchport mode trunk
+interface vlan 50
+ip address 172.18.1.1 255.255.255.192
+no shut
+interface vlan 60
+ip address 172.18.1.65 255.255.255.192
+no shut
+interface vlan 70
+ip address 172.18.1.129 255.255.255.192
+no shut
+ip route 0.0.0.0 0.0.0.0 10.0.0.2
+ip domain-name itla.local
+crypto key generate rsa
+1024
+username admin secret 1234
+line vty 0 4
+transport input ssh
+login local
+
+
+SW3
+
+enable
+conf t
+hostname SW3
+vtp domain ITLA
+vtp mode client
+vtp password cisco
+interface e0/0
+switchport mode trunk
+interface e1/0
+switchport mode access
+switchport access vlan 50
+interface e2/0
+switchport mode access
+switchport access vlan 60
+ip domain-name itla.local
+crypto key generate rsa
+1024
+username admin secret 1234
+line vty 0 4
+transport input ssh
+login local
+
+
+
+SW4
+
+enable
+conf t
+hostname SW4
+vtp domain ITLA
+vtp mode client
+vtp password cisco
+interface e0/0
+switchport mode trunk
+interface e0/1
+switchport mode trunk
+interface e1/0
+switchport mode access
+switchport access vlan 10
+ip domain-name itla.local
+crypto key generate rsa
+1024
+username admin secret 1234
+line vty 0 4
+transport input ssh
+login local
+
+
+SW5
+
+enable
+conf t
+hostname SW5
+vtp domain ITLA
+vtp mode client
+vtp password cisco
+interface e0/0
+switchport mode trunk
+interface e2/0
+switchport mode access
+switchport access vlan 20
+interface e3/0
+switchport mode access
+switchport access vlan 30
+ip domain-name itla.local
+crypto key generate rsa
+1024
+username admin secret 1234
+line vty 0 4
+transport input ssh
+login local
+
+SW
+
+enable
+conf t
+hostname SW
+vtp domain ITLA
+vtp mode client
+vtp password cisco
+interface e0/0
+switchport mode trunk
+interface e0/1
+switchport mode access
+switchport access vlan 70
+ip domain-name itla.local
+crypto key generate rsa
+1024
+username admin secret 1234
+line vty 0 4
+transport input ssh
+login local
+
+
+R1
+
+enable
+conf t
+hostname R1
+interface e0/0
+no shut
+interface e0/0.10
+encapsulation dot1Q 10
+ip address 172.16.1.1 255.255.255.192
+interface e0/0.20
+encapsulation dot1Q 20
+ip address 172.16.2.1 255.255.248.0
+interface e0/0.30
+encapsulation dot1Q 30
+ip address 172.16.3.1 255.255.255.224
+interface e0/0.40
+encapsulation dot1Q 40
+ip address 172.16.4.1 255.255.255.240
+interface e0/1
+ip address 10.0.0.2 255.255.255.252
+no shut
+ip route 172.18.0.0 255.255.0.0 10.0.0.1
+ip domain-name itla.local
+crypto key generate rsa
+1024
+username admin secret 1234
+line vty 0 4
+transport input ssh
+login local
+
+
+PCS
+
+DOCENTES
+IP 172.16.1.10
+MASK 255.255.255.192
+GW 172.16.1.1
+
+ESTUDIANTES
+IP 172.16.2.10
+MASK 255.255.248.0
+GW 172.16.2.1
+
+GESTION
+IP 172.16.3.10
+MASK 255.255.255.224
+GW 172.16.3.1
+
+FINANZAS
+IP 172.18.1.10
+MASK 255.255.255.192
+GW 172.18.1.1
+
+ACADEMICOS
+IP 172.18.1.70
+MASK 255.255.255.192
+GW 172.18.1.65
+
+
